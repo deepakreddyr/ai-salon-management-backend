@@ -1,30 +1,32 @@
 from flask import Blueprint
-from .controller import list_staff, get_staff_member, create, update, delete
+from .controller import get_all, create_staff, assign_service, set_availability
 from app.middlewares.auth_middleware import login_required
 
 staff_bp = Blueprint('staff', __name__)
 
 @staff_bp.route('', methods=['GET'])
 @login_required
-def list_staff_route():
-    return list_staff()
-
-@staff_bp.route('/<staff_id>', methods=['GET'])
-@login_required
-def get_staff_route(staff_id):
-    return get_staff_member(staff_id)
+def get_staff_route():
+    return get_all()
 
 @staff_bp.route('', methods=['POST'])
 @login_required
 def create_staff_route():
-    return create()
+    return create_staff()
 
-@staff_bp.route('/<staff_id>', methods=['PUT'])
-@login_required
-def update_staff_route(staff_id):
-    return update(staff_id)
+# New Blueprints for specific paths if needed, but for now we can add them here 
+# and register them with different prefixes in app/__init__.py if desired.
+# OR we can just add them to a single blueprint and register it multiple times.
+# BUT it's better to have separate blueprints for different /api/ resources.
 
-@staff_bp.route('/<staff_id>', methods=['DELETE'])
+staff_services_bp = Blueprint('staff_services', __name__)
+@staff_services_bp.route('', methods=['POST'])
 @login_required
-def delete_staff_route(staff_id):
-    return delete(staff_id)
+def assign_service_route():
+    return assign_service()
+
+staff_availability_bp = Blueprint('staff_availability', __name__)
+@staff_availability_bp.route('', methods=['POST'])
+@login_required
+def set_availability_route():
+    return set_availability()

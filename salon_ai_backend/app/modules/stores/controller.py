@@ -1,28 +1,41 @@
-from flask import request
+from flask import g, request
 from app.utils.response import success_response, error_response
-from .service import get_stores, get_store_by_id, create_store, update_store, delete_store
+from .service import get_stores
+from app.extensions import supabase
 
-def list_stores():
-    filters = request.args.to_dict()
-    stores = get_stores(filters)
-    return success_response(data=stores)
+def get_all():
+    organization_id = getattr(g, 'organization_id', None)
+    try:
+        data = get_stores(organization_id)
+        return success_response(data=data)
+    except Exception as e:
+        return error_response(str(e), 500)
 
-def get_store(store_id):
-    store = get_store_by_id(store_id)
-    if store:
-        return success_response(data=store)
-    return error_response("Store not found", 404)
-
-def create():
+def create_store():
+    organization_id = getattr(g, 'organization_id', None)
+    if not organization_id:
+        return error_response("Unauthorized: No organization found", 401)
+    
     data = request.get_json()
-    store = create_store(data)
-    return success_response(data=store, status_code=201)
-
-def update(store_id):
-    data = request.get_json()
-    store = update_store(store_id, data)
-    return success_response(data=store)
-
-def delete(store_id):
-    delete_store(store_id)
-    return success_response(message="Store deleted successfully")
+    try:
+        # Prepare data for Supabase
+        store_data = {
+            "organization_id": organization_id,
+            "name": data.get("name"),
+            "address": data.get("address"),
+            "city": data.get("city"),
+            "state": data.get("state"),
+            "country": data.get("country"),
+            "phone": data.get("phone"),
+            "opening_time": data.get("opening_time"),
+            "closing_time": data.get("closing_time")
+        }
+        
+        response = supabase.table("stores").insert(store_data).execute()
+        
+        if not response.data:
+            return error_response("Failed to create store", 500)
+            
+        return success_response(data=response.data[0], status_code=201)
+    except Exception as e:
+        return error_response(str(e), 500)

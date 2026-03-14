@@ -1,28 +1,20 @@
-from flask import request
+from flask import g, request
 from app.utils.response import success_response, error_response
-from .service import get_bookings, get_booking_by_id, create_booking, update_booking, delete_booking
+from .service import get_bookings, create_booking
 
-def list_bookings():
-    filters = request.args.to_dict()
-    bookings = get_bookings(filters)
-    return success_response(data=bookings)
-
-def get_booking(booking_id):
-    booking = get_booking_by_id(booking_id)
-    if booking:
-        return success_response(data=booking)
-    return error_response("Booking not found", 404)
+def get_all():
+    organization_id = getattr(g, 'organization_id', None)
+    try:
+        data = get_bookings(organization_id)
+        return success_response(data=data)
+    except Exception as e:
+        return error_response(str(e), 500)
 
 def create():
-    data = request.get_json()
-    booking = create_booking(data)
-    return success_response(data=booking, status_code=201)
-
-def update(booking_id):
-    data = request.get_json()
-    booking = update_booking(booking_id, data)
-    return success_response(data=booking)
-
-def delete(booking_id):
-    delete_booking(booking_id)
-    return success_response(message="Booking deleted successfully")
+    organization_id = getattr(g, 'organization_id', None)
+    data = request.json
+    try:
+        result = create_booking(organization_id, data)
+        return success_response(data=result, message="Booking created", status_code=201)
+    except Exception as e:
+        return error_response(str(e), 500)

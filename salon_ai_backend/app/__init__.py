@@ -8,11 +8,14 @@ def create_app(config_class=Config):
     app.config.from_object(config_class)
 
     # Initialize extensions
-    db.init_app(app)
+    # db.init_app(app)  # Disabled to use Supabase REST SDK instead of SQLAlchemy
     jwt.init_app(app)
     limiter.init_app(app)
     cors.init_app(app)
-    migrate.init_app(app, db)
+    # migrate.init_app(app, db)
+
+    from .extensions import init_supabase
+    init_supabase(app)
 
     # Register blueprints (to be added as modules are created)
     from .modules.auth.routes import auth_bp
@@ -20,7 +23,7 @@ def create_app(config_class=Config):
     from .modules.calls.routes import calls_bp
     from .modules.customers.routes import customers_bp
     from .modules.services.routes import services_bp
-    from .modules.staff.routes import staff_bp
+    from .modules.staff.routes import staff_bp, staff_services_bp, staff_availability_bp
     from .modules.stores.routes import stores_bp
     from .modules.analytics.routes import analytics_bp
     from .modules.ai_insights.routes import ai_insights_bp
@@ -32,6 +35,8 @@ def create_app(config_class=Config):
     app.register_blueprint(customers_bp, url_prefix='/api/customers')
     app.register_blueprint(services_bp, url_prefix='/api/services')
     app.register_blueprint(staff_bp, url_prefix='/api/staff')
+    app.register_blueprint(staff_services_bp, url_prefix='/api/staff-services')
+    app.register_blueprint(staff_availability_bp, url_prefix='/api/staff-availability')
     app.register_blueprint(stores_bp, url_prefix='/api/stores')
     app.register_blueprint(analytics_bp, url_prefix='/api/analytics')
     app.register_blueprint(ai_insights_bp, url_prefix='/api/ai-insights')
@@ -49,7 +54,7 @@ def create_app(config_class=Config):
 
     @app.errorhandler(500)
     def internal_error(error):
-        db.session.rollback()
+        # db.session.rollback()
         return error_response("Internal server error", 500)
 
     return app

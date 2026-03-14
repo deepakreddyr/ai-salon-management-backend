@@ -1,20 +1,16 @@
-from flask import Blueprint
-from .controller import list_notifications, send, update
+from flask import Blueprint, g
+from app.utils.response import success_response, error_response
 from app.middlewares.auth_middleware import login_required
+from .service import get_notifications
 
 notifications_bp = Blueprint('notifications', __name__)
 
 @notifications_bp.route('', methods=['GET'])
 @login_required
-def list_notifications_route():
-    return list_notifications()
-
-@notifications_bp.route('/send', methods=['POST'])
-@login_required
-def send_notification_route():
-    return send()
-
-@notifications_bp.route('/<id>', methods=['PUT'])
-@login_required
-def update_notification_route(id):
-    return update(id)
+def get_notifications_route():
+    organization_id = getattr(g, 'organization_id', None)
+    try:
+        data = get_notifications(organization_id)
+        return success_response(data=data)
+    except Exception as e:
+        return error_response(str(e), 500)

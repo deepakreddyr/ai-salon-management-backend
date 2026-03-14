@@ -1,14 +1,11 @@
-def get_services(filters):
-    return []
+from app.extensions import supabase
 
-def get_service_by_id(service_id):
-    pass
-
-def create_service(data):
-    pass
-
-def update_service(service_id, data):
-    pass
-
-def delete_service(service_id):
-    pass
+def get_services(organization_id):
+    """
+    Fetch services for the organization.
+    """
+    if not organization_id:
+        return []
+        
+    response = supabase.table("services").select("*").eq("organization_id", organization_id).execute()
+    return response.data

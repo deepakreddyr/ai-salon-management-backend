@@ -7,6 +7,6 @@ from app.extensions import limiter
 # Authenticated endpoints: 120/min
 # Sensitive endpoints: 20/min
 
-public_limit = "60 per minute"
-authenticated_limit = "120 per minute"
-sensitive_limit = "20 per minute"
+public_limit = limiter.limit("60 per minute")
+authenticated_limit = limiter.limit("120 per minute")
+sensitive_limit = limiter.limit("20 per minute")

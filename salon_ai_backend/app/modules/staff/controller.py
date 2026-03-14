@@ -1,28 +1,69 @@
-from flask import request
+from flask import g, request
 from app.utils.response import success_response, error_response
-from .service import get_staff, get_staff_by_id, create_staff, update_staff, delete_staff
+from .service import get_staff
+from app.extensions import supabase
 
-def list_staff():
-    filters = request.args.to_dict()
-    staff_list = get_staff(filters)
-    return success_response(data=staff_list)
+def get_all():
+    organization_id = getattr(g, 'organization_id', None)
+    try:
+        data = get_staff(organization_id)
+        return success_response(data=data)
+    except Exception as e:
+        return error_response(str(e), 500)
 
-def get_staff_member(staff_id):
-    staff = get_staff_by_id(staff_id)
-    if staff:
-        return success_response(data=staff)
-    return error_response("Staff member not found", 404)
-
-def create():
+def create_staff():
     data = request.get_json()
-    staff = create_staff(data)
-    return success_response(data=staff, status_code=201)
+    try:
+        staff_data = {
+            "store_id": data.get("store_id"),
+            "name": data.get("name"),
+            "role": data.get("role"),
+            "phone": data.get("phone"),
+            "email": data.get("email"),
+            "is_active": True
+        }
+        
+        response = supabase.table("staff").insert(staff_data).execute()
+        
+        if not response.data:
+            return error_response("Failed to create staff", 500)
+            
+        return success_response(data=response.data[0], status_code=201)
+    except Exception as e:
+        return error_response(str(e), 500)
 
-def update(staff_id):
+def assign_service():
     data = request.get_json()
-    staff = update_staff(staff_id, data)
-    return success_response(data=staff)
+    try:
+        assignment_data = {
+            "staff_id": data.get("staff_id"),
+            "service_id": data.get("service_id")
+        }
+        
+        response = supabase.table("staff_services").insert(assignment_data).execute()
+        
+        if not response.data:
+            return error_response("Failed to assign service", 500)
+            
+        return success_response(data=response.data[0], status_code=201)
+    except Exception as e:
+        return error_response(str(e), 500)
 
-def delete(staff_id):
-    delete_staff(staff_id)
-    return success_response(message="Staff member deleted successfully")
+def set_availability():
+    data = request.get_json()
+    try:
+        availability_data = {
+            "staff_id": data.get("staff_id"),
+            "weekday": data.get("weekday"),
+            "start_time": data.get("start_time"),
+            "end_time": data.get("end_time")
+        }
+        
+        response = supabase.table("staff_availability").insert(availability_data).execute()
+        
+        if not response.data:
+            return error_response("Failed to set availability", 500)
+            
+        return success_response(data=response.data[0], status_code=201)
+    except Exception as e:
+        return error_response(str(e), 500)

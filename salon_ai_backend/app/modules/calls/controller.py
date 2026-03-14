@@ -1,19 +1,11 @@
-from flask import request
+from flask import g
 from app.utils.response import success_response, error_response
-from .service import get_calls, get_call_by_id, create_call_log
+from .service import get_calls
 
-def list_calls():
-    filters = request.args.to_dict()
-    calls = get_calls(filters)
-    return success_response(data=calls)
-
-def get_call(call_id):
-    call = get_call_by_id(call_id)
-    if call:
-        return success_response(data=call)
-    return error_response("Call log not found", 404)
-
-def create():
-    data = request.get_json()
-    call = create_call_log(data)
-    return success_response(data=call, status_code=201)
+def get_all():
+    organization_id = getattr(g, 'organization_id', None)
+    try:
+        data = get_calls(organization_id)
+        return success_response(data=data)
+    except Exception as e:
+        return error_response(str(e), 500)
