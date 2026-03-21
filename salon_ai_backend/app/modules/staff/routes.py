@@ -26,6 +26,12 @@ def assign_service_route():
     return assign_service()
 
 staff_availability_bp = Blueprint('staff_availability', __name__)
+@staff_availability_bp.route('', methods=['GET'])
+@login_required
+def get_availability_route():
+    from .controller import get_availability
+    return get_availability()
+
 @staff_availability_bp.route('', methods=['POST'])
 @login_required
 def set_availability_route():

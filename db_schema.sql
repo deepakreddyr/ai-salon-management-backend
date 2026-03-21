@@ -205,13 +205,23 @@ create table call_logs (
     call_duration integer,
     call_status text,
 
+    provider_call_id text unique,
+    call_cost numeric(10,2),
+    overall_latency numeric(10,3),
+    first_utterance_latency numeric(10,3),
+    agent_id text,
+    agent_name text,
+    disconnection_reason text,
+
     booking_created boolean default false,
+    booking_id uuid references bookings(id),
     recording_url text,
 
     created_at timestamptz default now()
 );
 
 create index idx_call_logs_store on call_logs(store_id);
+create index idx_call_logs_provider_id on call_logs(provider_call_id);
 
 
 -- =====================================================
@@ -225,6 +235,15 @@ create table call_transcripts (
     transcript text,
     summary text,
     detected_intent text,
+
+    classification text,
+    callback_requested boolean default false,
+    key_points jsonb,
+    action_items jsonb,
+    customer_name text,
+    stylist_name text,
+    service_requested text,
+    appointment_time timestamptz,
 
     created_at timestamptz default now()
 );
@@ -315,3 +334,31 @@ create table ai_insights (
 
     created_at timestamptz default now()
 );
+
+
+
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger AS $$
+BEGIN
+  INSERT INTO public.users (id, email, role, created_at)
+  VALUES (
+    NEW.id,
+    NEW.email,
+    'admin',
+    NOW()
+  )
+  ON CONFLICT (id) DO NOTHING;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+
+INSERT INTO public.users (id, email, role, created_at)
+SELECT id, email, 'admin', created_at
+FROM auth.users
+WHERE id NOT IN (SELECT id FROM public.users);

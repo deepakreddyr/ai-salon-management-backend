@@ -24,18 +24,29 @@ def login_required(f):
                     algorithms=["HS256"], 
                     options={"verify_aud": False} # Supabase uses "authenticated" audience
                 )
+            except jwt.ExpiredSignatureError:
+                return error_response("JWT expired", 401)
             except Exception as e:
                 # Fallback purely for local development purposes if the secret is misconfigured
                 print(f"JWT Signature verification failed: {e}. Falling back to unverified decode for dev mode.")
                 payload = jwt.get_unverified_claims(token)
+                
+                # Check expiration manually for unverified claims
+                import time
+                if payload.get('exp') and payload.get('exp') < time.time():
+                    return error_response("JWT expired", 401)
             
             # Attach user to global context
             g.user = payload
-            g.user_id = payload.get('sub')
+            g.user_id = request.headers.get('X-User-Id') or payload.get('sub')
             
-            # Extract organization_id from user_metadata if available
-            user_metadata = payload.get('user_metadata', {})
-            g.organization_id = user_metadata.get('organization_id')
+            # Extract organization_id from explicit header first
+            g.organization_id = request.headers.get('X-Organization-Id')
+
+            # Fallback to user_metadata if header is missing
+            if not g.organization_id:
+                user_metadata = payload.get('user_metadata', {})
+                g.organization_id = user_metadata.get('organization_id')
 
             if not g.organization_id:
                 app_metadata = payload.get('app_metadata', {})

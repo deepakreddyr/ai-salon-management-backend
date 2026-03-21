@@ -135,3 +135,27 @@ def get_me():
             "onboarding_completed": onboarding_completed
         }
     })
+
+def refresh():
+    data = request.get_json()
+    refresh_token = data.get('refresh_token')
+    if not refresh_token:
+        return error_response("refresh_token is required", 400)
+    
+    try:
+        from .service import refresh_session
+        result = refresh_session(refresh_token)
+        return success_response(
+            data={
+                "session": {
+                    "access_token": result.session.access_token,
+                    "refresh_token": result.session.refresh_token,
+                    "expires_at": result.session.expires_at,
+                    "user": result.user.dict() if result.user else None
+                }
+            },
+            message="Token refreshed successfully"
+        )
+    except Exception as e:
+        logger.error(f"Token refresh failed: {str(e)}")
+        return error_response(f"Refresh failed: {str(e)}", 401)

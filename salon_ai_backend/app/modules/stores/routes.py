@@ -13,3 +13,11 @@ def get_stores_route():
 @login_required
 def create_store_route():
     return create_store()
+
+store_services_bp = Blueprint('store_services', __name__)
+
+@store_services_bp.route('', methods=['POST'])
+@login_required
+def link_service_route():
+    from .controller import link_service
+    return link_service()

@@ -67,3 +67,15 @@ def set_availability():
         return success_response(data=response.data[0], status_code=201)
     except Exception as e:
         return error_response(str(e), 500)
+
+def get_availability():
+    staff_id = request.args.get('staff_id')
+    try:
+        query = supabase.table("staff_availability").select("*")
+        if staff_id:
+            query = query.eq("staff_id", staff_id)
+        
+        response = query.execute()
+        return success_response(data=response.data)
+    except Exception as e:
+        return error_response(str(e), 500)

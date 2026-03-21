@@ -39,3 +39,20 @@ def create_store():
         return success_response(data=response.data[0], status_code=201)
     except Exception as e:
         return error_response(str(e), 500)
+
+def link_service():
+    data = request.get_json()
+    try:
+        assignment_data = {
+            "store_id": data.get("store_id"),
+            "service_id": data.get("service_id")
+        }
+        
+        response = supabase.table("store_services").insert(assignment_data).execute()
+        
+        if not response.data:
+            return error_response("Failed to link service to store", 500)
+            
+        return success_response(data=response.data[0], status_code=201)
+    except Exception as e:
+        return error_response(str(e), 500)

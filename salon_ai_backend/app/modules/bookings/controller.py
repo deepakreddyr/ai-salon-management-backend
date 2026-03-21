@@ -16,5 +16,7 @@ def create():
     try:
         result = create_booking(organization_id, data)
         return success_response(data=result, message="Booking created", status_code=201)
+    except ValueError as e:
+        return error_response(str(e), 400)
     except Exception as e:
         return error_response(str(e), 500)

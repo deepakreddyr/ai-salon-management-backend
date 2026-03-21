@@ -80,3 +80,14 @@ def get_user_by_id(user_id):
     # This might involve querying the public.users table or using supabase.auth.admin
     # For proxy auth, we mostly rely on the JWT context
     pass
+
+def refresh_session(refresh_token):
+    """
+    Refresh Supabase session using refresh_token.
+    """
+    try:
+        response = supabase.auth.refresh_session(refresh_token)
+        return response
+    except Exception as e:
+        logger.error(f"Supabase Refresh Error: {str(e)}")
+        raise e

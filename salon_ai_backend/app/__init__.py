@@ -24,7 +24,7 @@ def create_app(config_class=Config):
     from .modules.customers.routes import customers_bp
     from .modules.services.routes import services_bp
     from .modules.staff.routes import staff_bp, staff_services_bp, staff_availability_bp
-    from .modules.stores.routes import stores_bp
+    from .modules.stores.routes import stores_bp, store_services_bp
     from .modules.analytics.routes import analytics_bp
     from .modules.ai_insights.routes import ai_insights_bp
     from .modules.notifications.routes import notifications_bp
@@ -38,6 +38,7 @@ def create_app(config_class=Config):
     app.register_blueprint(staff_services_bp, url_prefix='/api/staff-services')
     app.register_blueprint(staff_availability_bp, url_prefix='/api/staff-availability')
     app.register_blueprint(stores_bp, url_prefix='/api/stores')
+    app.register_blueprint(store_services_bp, url_prefix='/api/store-services')
     app.register_blueprint(analytics_bp, url_prefix='/api/analytics')
     app.register_blueprint(ai_insights_bp, url_prefix='/api/ai-insights')
     app.register_blueprint(notifications_bp, url_prefix='/api/notifications')

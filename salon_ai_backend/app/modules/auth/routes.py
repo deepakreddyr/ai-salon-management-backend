@@ -15,6 +15,11 @@ def register_route():
 def login_route():
     return login()
 
+@auth_bp.route('/refresh', methods=['POST'])
+def refresh_route():
+    from .controller import refresh
+    return refresh()
+
 @auth_bp.route('/logout', methods=['POST'])
 @login_required
 def logout_route():

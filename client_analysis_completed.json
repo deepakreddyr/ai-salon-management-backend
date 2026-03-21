@@ -1,0 +1,158 @@
+{
+    "event_type": "client_analysis_completed",
+    "analysis_data": {
+        "call_summary": "Chirag called to book a haircut appointment. He requested Arjun as the stylist and successfully booked the appointment for today, March 14th, at 2:00 PM.",
+        "stylist_name": "Arjun",
+        "customer_name": "Chirag",
+        "booking_status": "booking",
+        "appointment_date": "2026-03-14",
+        "appointment_time": "2026-03-14T14:00:00Z",
+        "service_requested": "haircut"
+    },
+    "call_type": "inbound",
+    "custom_args_values": {
+        "mobile_number": "+918884326069"
+    },
+    "to_number": "+918031137909",
+    "from_number": "+918884326069",
+    "bulk_list_id": null,
+    "sub_status": "ACCEPTED",
+    "agent_name": "salonai",
+    "version_id": "0e01abb0-ddba-4244-a08d-4a72126e6a3f",
+    "version_slug": "v1",
+    "version_description": null,
+    "call_cost": 18,
+    "overall_latency_seconds": 0.526799,
+    "first_utterance_seconds": 2.296023,
+    "call_id": "ab84ea9f-2c17-451c-92c8-77e84a6069ce",
+    "call_sid": "ab84ea9f-2c17-451c-92c8-77e84a6069ce",
+    "agent_id": "e4c2c1f2-d1ab-4f10-82bf-87acb314fd81",
+    "workspace_id": "cd7f78d1-ff1a-4786-afac-0e30a9a735e0",
+    "status": "completed",
+    "called_on": "2026-03-14T10:17:49.124592Z",
+    "created_at": "2026-03-14T10:17:49.129958Z",
+    "transcript": [
+        {
+            "bot": "Thank you for calling Salon AI. This is Divya. How can I assist you today?",
+            "message_id": "d1639819-d9f4-4b09-8d9b-82bcd93bf513",
+            "timestamp": "2026-03-14T10:17:53.053+00:00"
+        },
+        {
+            "user": "Okay, I wanted to book an appointment.",
+            "message_id": "66697",
+            "timestamp": "2026-03-14T10:18:01.923+00:00"
+        },
+        {
+            "bot": "I can help with that. Would you like a haircut, hair coloring, facial, or another service?",
+            "message_id": "15ec1897-14e7-407d-8964-4bb9412856b4",
+            "timestamp": "2026-03-14T10:18:02.712+00:00"
+        },
+        {
+            "user": " Uh, haircut, please.",
+            "message_id": "67783",
+            "timestamp": "2026-03-14T10:18:11.298+00:00"
+        },
+        {
+            "bot": "For haircuts, Anita is available. Would you like me to check her availability for you?",
+            "message_id": "72021f36-2f2d-46a1-8ed8-81410bd1f7fd",
+            "timestamp": "2026-03-14T10:18:12.223+00:00"
+        },
+        {
+            "user": " Who else is available?",
+            "message_id": "68777",
+            "timestamp": "2026-03-14T10:18:19.695+00:00"
+        },
+        {
+            "bot": "For haircuts, Anita is our senior hair stylist, and Arjun specializes in men’s haircuts and grooming. Would you prefer Anita or Arjun for your haircut?",
+            "message_id": "971e321d-c5d9-4743-8f2a-1f29d4fc2de5",
+            "timestamp": "2026-03-14T10:18:20.625+00:00"
+        },
+        {
+            "user": " I would prefer Arjun.",
+            "message_id": "70278",
+            "timestamp": "2026-03-14T10:18:32.500+00:00"
+        },
+        {
+            "bot": "Great choice! Let me check Arjun’s availability for you. Arjun is available today, Saturday, from Eleven AM to Eight PM. Is there a particular time you’d like to book your haircut today?",
+            "message_id": "9b6cc5c9-9421-4b6b-82cf-80498caa9a9d",
+            "timestamp": "2026-03-14T10:18:33.037+00:00"
+        },
+        {
+            "user": " I want to book at, uh, 2:00 PM, please.",
+            "message_id": "72442",
+            "timestamp": "2026-03-14T10:18:49.712+00:00"
+        },
+        {
+            "bot": "Let me check... Yes, Arjun is available today at Two PM for your haircut. May I have your name for the booking?",
+            "message_id": "8ba9fd75-b6ff-4c36-b637-18064ae30687",
+            "timestamp": "2026-03-14T10:18:52.147+00:00"
+        },
+        {
+            "user": " Chirag.",
+            "message_id": "73877",
+            "timestamp": "2026-03-14T10:19:02.780+00:00"
+        },
+        {
+            "bot": "Thank you, Chirag. I have confirmed your appointment with Arjun for a haircut today, Saturday, Fourteenth March, at Two PM. Is there anything else I can help you with today?",
+            "message_id": "78720807-6142-4092-bd05-802f6bb90a82",
+            "timestamp": "2026-03-14T10:19:04.111+00:00"
+        },
+        {
+            "user": " No, thank you.",
+            "message_id": "75579",
+            "timestamp": "2026-03-14T10:19:17.019+00:00"
+        },
+        {
+            "bot": "Thank you for calling Salon AI, Chirag. Have a wonderful day!",
+            "message_id": "2abac0af-9232-4f34-ad85-941b4d5e9ce6",
+            "timestamp": "2026-03-14T10:19:18.582+00:00"
+        }
+    ],
+    "call_duration": 91.86,
+    "agent_message_count": 8,
+    "user_message_count": 7,
+    "tool_call_logs": [
+        {
+            "tool_name": "greetings",
+            "tool_type": "api_call",
+            "tool_phase": "pre_call",
+            "request_params": {
+                "url": "https://prod-api.ringg.ai/ca/api/v0/external_hook/time_ist_to_greetings",
+                "body": {},
+                "method": "GET",
+                "headers": {},
+                "custom_args": {},
+                "query_params": {}
+            },
+            "response_data": {
+                "date": "2026-03-14",
+                "time": "15:47:49.386345",
+                "epoch": 1773483469,
+                "greeting": "Good Afternoon",
+                "is_weekend": true,
+                "day_of_week": "Saturday",
+                "outro_greeting": ""
+            },
+            "status_code": 200,
+            "latency_ms": 25.36,
+            "error_details": null,
+            "executed_at": "2026-03-14T10:17:49.390136+00:00"
+        },
+        {
+            "tool_name": "end_call",
+            "tool_type": "end_call",
+            "tool_phase": "on_call",
+            "request_params": {
+                "final_message": "Thank you for calling Salon AI, Chirag. Have a wonderful day!"
+            },
+            "response_data": {
+                "success": true,
+                "call_ended": true
+            },
+            "status_code": 200,
+            "latency_ms": 3814.21,
+            "error_details": null,
+            "executed_at": "2026-03-14T10:19:22.079474+00:00"
+        }
+    ]
+}
